@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love-Themed Scrolling Text</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ff99cc, #ff3366, #cc0066); /* Pink to red gradient */
+        }
+        .text-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2; /* Ensure text is above hearts */
+        }
+        .column {
+            width: 33.33%;
+            position: relative;
+        }
+        .scrolling-text {
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            animation: scrollUp 1s linear infinite; /* Very fast: 1 second */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Shadow for readability */
+        }
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(100vh);
+            }
+            100% {
+                transform: translateY(-50px); /* Stop at top */
+            }
+        }
+        .heart {
+            position: absolute;
+            color: #fff;
+            font-size: 20px;
+            opacity: 0.7;
+            animation: floatUp 3s linear infinite;
+            z-index: 1; /* Hearts behind text */
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container">
+        <div class="column" id="column1"></div>
+        <div class="column" id="column2"></div>
+        <div class="column" id="column3"></div>
+    </div>
+
+    <script>
+        const messages = [
+            "i love youu soo muchhh",
+            "i am so sorryy",
+            "happyy nine months babyyy"
+        ];
+
+        const columns = [
+            document.getElementById('column1'),
+            document.getElementById('column2'),
+            document.getElementById('column3')
+        ];
+
+        function createScrollingText() {
+            setInterval(() => {
+                // Create a group of three texts that appear together
+                columns.forEach((column, colIndex) => {
+                    const message = messages[colIndex]; // Each column gets a specific message
+                    const textElement = document.createElement('div');
+                    textElement.className = 'scrolling-text';
+                    textElement.textContent = message;
+                    textElement.style.animationDelay = '0s'; // No stagger, all move together
+                    column.appendChild(textElement);
+
+                    // Remove text when it reaches the top
+                    setTimeout(() => {
+                        if (column.contains(textElement)) {
+                            column.removeChild(textElement);
+                        }
+                    }, 1000); // Matches animation duration
+                });
+            }, 83); // New group every ~83ms to achieve ~12 texts per column
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '♥';
+                heart.style.left = `${Math.random() * 100}%`; // Random horizontal position
+                heart.style.animationDuration = `${2 + Math.random() * 2}s`; // Random duration between 2-4s
+                document.body.appendChild(heart);
+
+                // Remove heart when it reaches the top
+                setTimeout(() => {
+                    if (document.body.contains(heart)) {
+                        document.body.removeChild(heart);
+                    }
+                }, 4000); // Max duration for hearts
+            }, 200); // New heart every 200ms
+        }
+
+        // Start the scrolling text and hearts
+        createScrollingText();
+        createHearts();
+    </script>
+</body>
+</html>
